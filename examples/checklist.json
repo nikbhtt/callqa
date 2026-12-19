@@ -1,0 +1,16 @@
+{
+  "items": [
+    {"id": "greeting", "label": "Greets the caller", "patterns": ["thank you for calling", "good (morning|afternoon|evening)"], "within_seconds": 20},
+    {"id": "name_intro", "label": "Gives their name", "patterns": ["my name is", "this is \\w+ (from|at|speaking)"], "within_seconds": 30},
+    {"id": "recording_disclosure", "label": "Says the call is recorded", "patterns": ["call (may be|is being|will be) recorded", "recorded for (quality|training)"], "within_seconds": 60, "weight": 2, "critical": true},
+    {"id": "verify_identity", "label": "Verifies identity", "patterns": ["date of birth", "last four digits", "verify your (identity|account)"], "weight": 2, "critical": true},
+    {"id": "account_after_verification", "label": "Discusses the account only after verification", "patterns": ["your account (shows|has)", "i can see (your|the) (account|order|bill)"], "after": "verify_identity", "weight": 2, "critical": true},
+    {"id": "empathy", "label": "Acknowledges the problem", "patterns": ["sorry (to hear|about|for the)", "i apologi[sz]e", "i understand (how|your|that)"]},
+    {"id": "resolution_check", "label": "Checks nothing else is needed", "patterns": ["anything else", "does that (resolve|answer)"], "in_last_seconds": 90},
+    {"id": "closing", "label": "Closes politely", "patterns": ["have a (great|good|nice) day", "thank you for (calling|your time)"], "in_last_seconds": 60},
+    {"id": "no_guarantees", "label": "Makes no promises it cannot keep", "kind": "prohibited", "patterns": ["\\bguarantee", "definitely be (refunded|approved|credited)", "100% (sure|certain)"], "weight": 2},
+    {"id": "no_card_in_clear", "label": "No card numbers spoken on the recording", "kind": "card_number", "speaker": "any", "weight": 2, "critical": true},
+    {"id": "dead_air", "label": "No silence over 30 seconds", "kind": "max_silence", "seconds": 30},
+    {"id": "complaint_reference", "label": "Gives a complaint reference when the caller complains", "kind": "llm", "question": "Did the customer make a complaint, and if so did the agent give them a complaint or ticket reference number? Answer passed=true if there was no complaint or a reference was given."}
+  ]
+}
